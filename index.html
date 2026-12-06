@@ -1,0 +1,111 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>BestSEO4u Mail Redirector v1.0</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  padding: 30px;
+  color: #1e293b;
+}
+main {
+  max-width: 650px;
+  margin: 40px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+}
+input, textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font: inherit;
+}
+button {
+  padding: 14px 24px;
+  background: #2563eb;
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+label { font-weight: bold; }
+small { color: #64748b; }
+</style>
+</head>
+<body>
+<main>
+  <h1>BestSEO4u Mail Redirector</h1>
+  <p>Open a prepared email in your default mail application.</p>
+
+  <label for="to">Recipient</label>
+  <input id="to" type="email">
+
+  <label for="subject">Subject</label>
+  <input id="subject" type="text">
+
+  <label for="body">Message</label>
+  <textarea id="body" rows="12"></textarea>
+
+  <button id="open">Open in Spark</button>
+
+  <p id="status" role="status"></p>
+  <small>BestSEO4u Mail Redirector v1.0</small>
+</main>
+
+<script>
+const params = new URLSearchParams(
+  location.hash.slice(1)
+);
+
+for (const key of ["to", "subject", "body"]) {
+  document.getElementById(key).value =
+    params.get(key) || "";
+}
+
+function openEmail() {
+  const recipient = document.getElementById("to");
+  const to = recipient.value.trim();
+
+  if (!to || !recipient.checkValidity()) {
+    document.getElementById("status").textContent =
+      "Please enter a valid email address.";
+    return;
+  }
+
+  const subject = document.getElementById("subject")
+    .value.replace(/[\r\n]/g, " ");
+
+  const body = document.getElementById("body")
+    .value.replace(/\r?\n/g, "\r\n");
+
+  const mailto =
+    "mailto:" +
+    encodeURIComponent(to).replace(/%40/g, "@") +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  document.getElementById("status").textContent =
+    "Opening your email application...";
+
+  window.location.href = mailto;
+}
+
+document.getElementById("open")
+  .addEventListener("click", openEmail);
+
+if (params.get("auto") === "1") {
+  openEmail();
+}
+</script>
+</body>
+</html>
